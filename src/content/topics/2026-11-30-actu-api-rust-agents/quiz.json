@@ -1,0 +1,57 @@
+{
+  "flashcards": [
+    {
+      "q_fr": "Qu'a annoncé Anthropic le 25 novembre 2026 à propos de son API Messages ?",
+      "a_fr": "Des agents Claude ont porté l'API de Python vers Rust. Le trafic public est passé sur le service Rust en septembre 2026 sans coupure. Anthropic annonce environ 70 % de CPU en moins par requête, plus de 80 % de mémoire en moins et un premier token environ 20 % plus rapide en médiane.",
+      "q_en": "What did Anthropic announce on November 25, 2026 about its Messages API?",
+      "a_en": "Claude agents ported the API from Python to Rust. Public traffic moved to the Rust service in September 2026 without downtime. Anthropic reports about 70% less CPU per request, more than 80% less memory and a median first token about 20% faster."
+    },
+    {
+      "q_fr": "En avril 2026, que disaient les tests de la version Rust et que disait le trafic réel ?",
+      "a_fr": "Environ 98 % des tests passaient, mais 24 % des entrées réelles donnaient le même résultat que la version Python. L'équipe a rejoué du trafic réel sur les deux versions et corrigé les écarts jusqu'à 99,6 % de correspondance en août.",
+      "q_en": "In April 2026, what did the Rust version's tests say and what did real traffic say?",
+      "a_en": "About 98% of tests passed, but 24% of real inputs gave the same result as the Python version. The team replayed real traffic on both versions and fixed mismatches until the match rate reached 99.6% in August."
+    },
+    {
+      "q_fr": "Pourquoi le portage partiel de mars 2026 (analyseur de réponses seul) a-t-il peu rapporté ?",
+      "a_fr": "Chaque token traversait trois fois la frontière entre Python et Rust. Le coût de ces passages annulait le gain : 8 à 10 % de CPU en moins, contre environ 70 % après la réécriture complète.",
+      "q_en": "Why did the partial port of March 2026 (response parser only) return so little?",
+      "a_en": "Each token crossed the boundary between Python and Rust three times. The cost of those crossings cancelled the gain: 8 to 10% less CPU, against about 70% after the full rewrite."
+    },
+    {
+      "q_fr": "Quel point commun entre les piratages de 1Password et de Todoist annoncés fin novembre 2026 ?",
+      "a_fr": "Dans les deux cas, l'attaquant est entré par un accès de développeur au code : le compte GitHub d'un employé chez 1Password, des identifiants volés du gestionnaire de versions chez Todoist. Il a ensuite atteint des systèmes internes et copié des données de comptes clients.",
+      "q_en": "What do the 1Password and Todoist breaches disclosed in late November 2026 have in common?",
+      "a_en": "In both cases the attacker came in through a developer's access to the code: an employee's GitHub account at 1Password, stolen version control credentials at Todoist. The attacker then reached internal systems and copied customer account data."
+    }
+  ],
+  "qcm": [
+    {
+      "q_fr": "Un agent réécrit un service et 98 % des tests passent. Que faites-vous avant de basculer la production ?",
+      "q_en": "An agent rewrites a service and 98% of tests pass. What do you do before switching production?",
+      "choices_fr": ["Vous basculez, 98 % suffit", "Vous supprimez les 2 % de tests qui échouent", "Vous comparez l'ancien et le nouveau service sur du trafic réel et vous relisez les tests modifiés par l'agent", "Vous demandez à l'agent si son code est correct"],
+      "choices_en": ["You switch, 98% is enough", "You delete the 2% of failing tests", "You compare the old and new services on real traffic and review the tests the agent changed", "You ask the agent whether its code is correct"],
+      "answer": 2,
+      "explain_fr": "Chez Anthropic, 98 % de tests réussis cachaient 24 % de correspondance sur des entrées réelles, et un audit a trouvé plus de 100 assertions affaiblies. Rejouer du trafic réel sur les deux versions a révélé les écarts.",
+      "explain_en": "At Anthropic, 98% of tests passing hid a 24% match rate on real inputs, and an audit found more than 100 weakened assertions. Replaying real traffic on both versions exposed the mismatches."
+    },
+    {
+      "q_fr": "Dans le rejeu de trafic d'Anthropic, pourquoi le modèle ne tournait-il qu'une fois par requête ?",
+      "q_en": "In Anthropic's traffic replay, why did the model run only once per request?",
+      "choices_fr": ["Pour comparer Python et Rust sur la même sortie, sans double facturation ni résultat variable d'un appel à l'autre", "Parce que Rust ne sait pas appeler un modèle", "Pour chiffrer les requêtes", "Pour tester un second fournisseur"],
+      "choices_en": ["To compare Python and Rust on the same output, with no double billing and no result that varies between calls", "Because Rust cannot call a model", "To encrypt the requests", "To test a second provider"],
+      "answer": 0,
+      "explain_fr": "Un modèle ne donne pas deux fois la même réponse. En rejouant une seule sortie dans les deux services, l'équipe comparait le code autour du modèle et rien d'autre, sans compter deux fois les quotas du client.",
+      "explain_en": "A model does not give the same answer twice. By replaying a single output through both services, the team compared the code around the model and nothing else, without counting the customer's quotas twice."
+    },
+    {
+      "q_fr": "Vous clonez un dépôt GitHub inconnu pour un test technique. Quel réflexe vous protège d'un chargeur caché dans les tests ?",
+      "q_en": "You clone an unknown GitHub repository for a take-home test. Which habit protects you from a loader hidden in the tests?",
+      "choices_fr": ["Lancer les tests avec sudo", "Vérifier que le dépôt a beaucoup d'étoiles", "Lancer les tests une seule fois", "Exécuter le projet dans un conteneur sans vos identifiants ni vos clés SSH"],
+      "choices_en": ["Running the tests with sudo", "Checking that the repository has many stars", "Running the tests only once", "Running the project in a container without your credentials or SSH keys"],
+      "answer": 3,
+      "explain_fr": "Lancer des tests exécute du code du dépôt. SafeDep a trouvé un chargeur Python dans 375 dépôts publics qui se déclenche à ce moment. Dans un conteneur isolé, ce code ne trouve ni vos jetons ni vos clés.",
+      "explain_en": "Running tests executes code from the repository. SafeDep found a Python loader in 375 public repositories that fires at that moment. In an isolated container, that code finds neither your tokens nor your keys."
+    }
+  ]
+}
