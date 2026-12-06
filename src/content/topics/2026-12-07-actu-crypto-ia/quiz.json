@@ -1,0 +1,57 @@
+{
+  "flashcards": [
+    {
+      "q_fr": "Qu'ont annoncé OpenAI et Anthropic le 5 décembre 2026 ?",
+      "a_fr": "Des modèles non publiés ont trouvé, chacun de son côté, des faiblesses dans une partie de la cryptographie d'Internet, « dans les mathématiques sous-jacentes ». Aucun algorithme n'est nommé. Les deux entreprises avancent leur migration post-quantique au premier semestre 2027.",
+      "q_en": "What did OpenAI and Anthropic announce on December 5, 2026?",
+      "a_en": "Unreleased models separately found weaknesses in part of the internet's cryptography, \"in the underlying mathematics\". No algorithm is named. Both companies are moving their post-quantum migration forward to the first half of 2027."
+    },
+    {
+      "q_fr": "Que change Chrome le 15 mars 2027 ?",
+      "a_fr": "Chrome cessera de faire confiance aux autorités de certification dont la clé est en ECDSA P-256. Les sites dont le certificat remonte à une telle CA afficheront une page d'avertissement plein écran. Google ne donne pas de raison technique, et le lien avec l'annonce d'OpenAI et d'Anthropic n'est pas confirmé.",
+      "q_en": "What does Chrome change on March 15, 2027?",
+      "a_en": "Chrome will stop trusting certificate authorities whose key is ECDSA P-256. Sites whose certificate chains to such a CA will show a full-page warning. Google gives no technical reason, and the link with the OpenAI and Anthropic announcement is not confirmed."
+    },
+    {
+      "q_fr": "Pourquoi migrer vers le post-quantique avant qu'un ordinateur quantique capable de casser RSA existe ?",
+      "a_fr": "Parce qu'un attaquant peut enregistrer du trafic chiffré aujourd'hui et le déchiffrer plus tard. La NSA le rappelle dans son avertissement du 2 décembre 2026. On commence par un mode hybride qui combine un échange classique et un échange post-quantique.",
+      "q_en": "Why migrate to post-quantum before a quantum computer able to break RSA exists?",
+      "a_en": "Because an attacker can record encrypted traffic today and decrypt it later. The NSA points this out in its December 2, 2026 warning. You start with a hybrid mode that combines a classical and a post-quantum exchange."
+    },
+    {
+      "q_fr": "Que permettait la faille TeamCity CVE-2026-136858 ?",
+      "a_fr": "Sans compte, un attaquant qui joint un serveur TeamCity On-Premises pouvait se faire passer pour un agent de build existant, récupérer les secrets des builds et modifier les artefacts. Des attaques ont été signalées dès le lendemain de la publication, le 2 décembre 2026.",
+      "q_en": "What did the TeamCity flaw CVE-2026-136858 allow?",
+      "a_en": "Without an account, an attacker who could reach a TeamCity On-Premises server could impersonate an existing build agent, grab build secrets and tamper with artifacts. Attacks were reported the day after its December 2, 2026 disclosure."
+    }
+  ],
+  "qcm": [
+    {
+      "q_fr": "Votre API signe ses JWT en ES256 (ECDSA P-256), avec l'algorithme écrit en dur dans plusieurs fichiers. Que faites-vous après les annonces de la semaine ?",
+      "q_en": "Your API signs its JWTs with ES256 (ECDSA P-256), with the algorithm hard-coded in several files. What do you do after this week's announcements?",
+      "choices_fr": ["Rien, aucun algorithme n'est officiellement cassé", "Vous passez tout en HS256 le soir même", "Vous désactivez la signature des jetons", "Vous regroupez la signature dans un seul module, avec l'algorithme en config et un `kid` pour faire cohabiter deux clés"],
+      "choices_en": ["Nothing, no algorithm is officially broken", "You switch everything to HS256 that same evening", "You disable token signing", "You move signing into a single module, with the algorithm in config and a `kid` so two keys can coexist"],
+      "answer": 3,
+      "explain_fr": "Rien n'est confirmé, mais l'agilité cryptographique coûte peu et rend une future migration rapide. Changer d'algorithme dans l'urgence sur la foi d'une rumeur crée plus de risques qu'il n'en retire.",
+      "explain_en": "Nothing is confirmed, but crypto agility costs little and makes a future migration fast. Switching algorithms in a hurry on the strength of a rumour creates more risk than it removes."
+    },
+    {
+      "q_fr": "Selon la déclaration d'OpenAI et d'Anthropic, quels algorithmes ne sont pas concernés par les faiblesses trouvées ?",
+      "q_en": "According to the OpenAI and Anthropic statement, which algorithms are not affected by the weaknesses they found?",
+      "choices_fr": ["Tous les algorithmes à courbes elliptiques", "Les standards post-quantiques du NIST", "RSA uniquement", "Aucun, la déclaration ne dit rien à ce sujet"],
+      "choices_en": ["All elliptic curve algorithms", "NIST's post-quantum standards", "RSA only", "None, the statement says nothing about it"],
+      "answer": 1,
+      "explain_fr": "La déclaration précise que les standards post-quantiques du NIST reposent sur d'autres mathématiques et ne sont pas touchés. Elle ne nomme en revanche aucun algorithme affecté.",
+      "explain_en": "The statement says NIST's post-quantum standards rely on different mathematics and are not affected. It does not name any affected algorithm."
+    },
+    {
+      "q_fr": "Dans Docker Sandboxes (CVE-2026-136998), qu'est-ce qui permettait à un kit d'agent tiers de voler des clés d'API ?",
+      "q_en": "In Docker Sandboxes (CVE-2026-136998), what let a third-party agent kit steal API keys?",
+      "choices_fr": ["Après une première approbation, l'outil ne revérifiait que le nom du service et pas le serveur qui recevait la clé", "Les clés étaient affichées dans les logs", "Le sandbox tournait en root", "Les kits pouvaient lire tout le disque de l'hôte"],
+      "choices_en": ["After a first approval, the tool only rechecked the service name and not the server receiving the key", "The keys were printed in the logs", "The sandbox ran as root", "Kits could read the host's entire disk"],
+      "answer": 0,
+      "explain_fr": "Une mise à jour du kit pouvait changer la destination de la clé sans nouvelle approbation. Correctif : version 0.55.0, puis revue des kits approuvés, épinglage sur un commit et renouvellement des clés exposées.",
+      "explain_en": "A kit update could change the key's destination without a new approval. Fix: version 0.55.0, then review approved kits, pin them to a commit and rotate exposed keys."
+    }
+  ]
+}
