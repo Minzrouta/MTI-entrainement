@@ -1,0 +1,57 @@
+{
+  "flashcards": [
+    {
+      "q_fr": "Quelle condition rend un projet vulnérable à la faille Vite CVE-2026-140097 ?",
+      "a_fr": "Le serveur de développement doit être exposé au réseau, avec `--host` ou l'option `server.host`. Par défaut, Vite n'écoute que sur localhost et n'est pas joignable de l'extérieur.",
+      "q_en": "What condition makes a project vulnerable to the Vite flaw CVE-2026-140097?",
+      "a_en": "The development server has to be exposed to the network, with `--host` or the `server.host` option. By default, Vite only listens on localhost and cannot be reached from outside."
+    },
+    {
+      "q_fr": "Pourquoi une simple URL permet-elle d'exécuter du code via la faille Vite ?",
+      "a_fr": "Le serveur de dev recopie une partie de l'URL dans des modules virtuels sans l'échapper. Le code injecté est ensuite traité comme du code de confiance : il peut importer des fichiers hors de la zone autorisée et, via `eval`, s'exécuter dans le processus Node.",
+      "q_en": "Why can a simple URL run code through the Vite flaw?",
+      "a_en": "The dev server copies part of the URL into virtual modules without escaping it. The injected code is then treated as trusted: it can import files outside the allowed area and, through `eval`, run inside the Node process."
+    },
+    {
+      "q_fr": "Qu'est-ce que NemesIIS (CVE-2026-142748) ?",
+      "a_fr": "Une faille d'exécution de code à distance sans authentification dans l'ASP.NET classique sur .NET Framework, servi par IIS, corrigée le 8 décembre 2026 et exploitée dès le lendemain. ASP.NET Core et .NET 5+ ne sont pas concernés.",
+      "q_en": "What is NemesIIS (CVE-2026-142748)?",
+      "a_en": "An unauthenticated remote code execution flaw in classic ASP.NET on .NET Framework, served by IIS, fixed on December 8, 2026 and exploited the next day. ASP.NET Core and .NET 5+ are not affected."
+    },
+    {
+      "q_fr": "Qu'apporte GPT-6.3 Astra, sorti le 11 décembre 2026 ?",
+      "a_fr": "Le traitement direct de l'audio et de la vidéo, et un mode persistant qui peut travailler des heures, parfois plus d'une journée, sur une tâche. Prix API inchangés (8 $ / 40 $ par million de tokens). OpenAI le classe à risque « critique » en cybersécurité.",
+      "q_en": "What does GPT-6.3 Astra, released on December 11, 2026, bring?",
+      "a_en": "Direct handling of audio and video, and a persistent mode that can work for hours, sometimes more than a day, on one task. API prices unchanged ($8 / $40 per million tokens). OpenAI rates it \"critical\" for cybersecurity."
+    }
+  ],
+  "qcm": [
+    {
+      "q_fr": "Vous voulez montrer votre app React (Vite) à un recruteur depuis votre VPS. Que faites-vous ?",
+      "q_en": "You want to show your React (Vite) app to a recruiter from your VPS. What do you do?",
+      "choices_fr": ["`npm run dev -- --host` dans un tmux", "`docker run -p 5173:5173` avec le serveur de dev", "`npm run build` puis vous servez le dossier `dist` avec nginx", "`npm run dev` avec un tunnel public vers le port 5173"],
+      "choices_en": ["`npm run dev -- --host` in a tmux session", "`docker run -p 5173:5173` with the dev server", "`npm run build` then serve the `dist` folder with nginx", "`npm run dev` with a public tunnel to port 5173"],
+      "answer": 2,
+      "explain_fr": "Les trois autres options exposent le serveur de dev sur Internet, exactement la condition qu'exploite CVE-2026-140097. Le build produit des fichiers statiques, sans accès au disque ni au processus Node.",
+      "explain_en": "The three other options expose the dev server to the internet, exactly the condition CVE-2026-140097 exploits. The build produces static files, with no access to the disk or the Node process."
+    },
+    {
+      "q_fr": "Après avoir appliqué le correctif NemesIIS sur un serveur IIS exposé, que recommande la CISA ?",
+      "q_en": "After applying the NemesIIS fix on an exposed IIS server, what does CISA recommend?",
+      "choices_fr": ["Rien de plus, le correctif suffit", "Renouveler les machine keys ASP.NET puis redémarrer IIS", "Migrer tout de suite vers ASP.NET Core", "Désactiver HTTPS le temps de vérifier les logs"],
+      "choices_en": ["Nothing more, the fix is enough", "Rotate the ASP.NET machine keys, then restart IIS", "Migrate to ASP.NET Core right away", "Disable HTTPS while checking the logs"],
+      "answer": 1,
+      "explain_fr": "Les attaquants volent les machine keys, et le correctif ne les invalide pas. Une clé volée reste utilisable tant qu'on ne la remplace pas.",
+      "explain_en": "Attackers steal the machine keys, and the fix does not invalidate them. A stolen key stays usable until it is replaced."
+    },
+    {
+      "q_fr": "Votre projet utilise Vite 5. Comment le protéger contre CVE-2026-140097 ?",
+      "q_en": "Your project uses Vite 5. How do you protect it against CVE-2026-140097?",
+      "choices_fr": ["Mettre à jour vers la dernière 5.x", "Désactiver le cache de Vite", "Ajouter un mot de passe au serveur de dev dans `vite.config`", "Passer à une version majeure corrigée (6.4.6 ou plus) et garder le serveur de dev sur localhost"],
+      "choices_en": ["Update to the latest 5.x", "Disable Vite's cache", "Add a password to the dev server in `vite.config`", "Move to a fixed major version (6.4.6 or later) and keep the dev server on localhost"],
+      "answer": 3,
+      "explain_fr": "Les branches 4 et 5 n'ont pas reçu de correctif : seule une montée de version majeure corrige la faille. En attendant, ne pas exposer le serveur de dev retire la condition d'exploitation.",
+      "explain_en": "The 4 and 5 lines got no fix: only a major version upgrade closes the flaw. Until then, not exposing the dev server removes the exploitation condition."
+    }
+  ]
+}
